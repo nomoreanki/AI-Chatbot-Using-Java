@@ -1,5 +1,5 @@
 
-# 🤖 Smart AI Chatbot with Database Integration +  GUI + Servlet
+# 🤖 Smart AI Chatbot with Database Integration +  GUI + Servlet Implementation
 
 A robust Java Desktop Application that integrates **Swing GUI**, **Google Gemini AI API**, **JDBC and Servlet** and **MySQL Database** for persistent chat storage.
 
