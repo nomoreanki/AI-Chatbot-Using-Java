@@ -11,7 +11,7 @@ A Java project that starts as a **Swing-based desktop chatbot** and extends into
 - **Object-Oriented Design** (GUI, Service, Database layers separated)
 - **MySQL Integration with JDBC**
 - **Multithreading** for responsive UI
-- **Extensible architecture** (can plug in real AI API)
+- **Extensible architecture** (can plug in a real AI API)
 - **Swing GUI Chat Client**
 - **Servlet-Based Web Chat Interface**
 - **Modular OOP Design**: clear separation of GUI, Servlet, service, and database layers
