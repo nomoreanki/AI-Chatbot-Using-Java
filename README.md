@@ -1,10 +1,9 @@
-# AI-Chatbot-Using-Java
-A modern Java AI chatbot with a responsive Swing GUI (dark/light mode), real-time Gemini 2.5-Flash API chat via multithreading, and instant answers. All chats auto-save to MySQL with JDBC. Clean OOP separates GUI and DB logic for maintainability.
 
+# 🤖 Smart AI Chatbot with Database Integration +  GUI + Servlet
 
-# 🤖 Smart AI Chatbot with Database Integration
+A robust Java Desktop Application that integrates **Swing GUI**, **Google Gemini AI API**, **JDBC and Servlet** and **MySQL Database** for persistent chat storage.
 
-A robust Java Desktop Application that integrates **Swing GUI**, **Google Gemini AI API**, and **MySQL Database** for persistent chat storage.
+A Java project that starts as a **Swing-based desktop chatbot** and extends into a **Servlet-powered web chatbot**, both backed by a **MySQL database** for persistent chat storage and ready for real AI integration.
 
 ---
 
@@ -13,7 +12,9 @@ A robust Java Desktop Application that integrates **Swing GUI**, **Google Gemini
 - **MySQL Integration with JDBC**
 - **Multithreading** for responsive UI
 - **Extensible architecture** (can plug in real AI API)
-
+- **Swing GUI Chat Client**
+- **Servlet-Based Web Chat Interface**
+- **Modular OOP Design**: clear separation of GUI, Servlet, service, and database layers
 ---
 
 ## 🛠 Requirements
@@ -22,6 +23,9 @@ A robust Java Desktop Application that integrates **Swing GUI**, **Google Gemini
 - JAR Libraries:
   - mysql-connector-j-8.3.0.jar
   - json-20240303.jar
+  - Recommended IDE: IntelliJ IDEA / Eclipse / NetBeans
+
+**Libraries (place in `lib/` for desktop and `WEB-INF/lib/` for web module):**
 
 Place the JARs inside a `lib/` folder.
 
@@ -66,12 +70,18 @@ README.md
 ### Compile:
 ```
 javac -cp ".;lib/*" src/chatbot/**/*.java
+
+Compile and Deploy
+- Build and deploy the project to **Apache Tomcat**.
+- Alternatively, use an IDE like **Eclipse** or **IntelliJ IDEA** with a Tomcat server configured.
+
 ```
 
 ### Run:
 ```
 java -cp ".;lib/*;src" chatbot.Main
 ```
+Open your browser and go to:
 
 ---
 
@@ -82,31 +92,63 @@ java -cp ".;lib/*;src" chatbot.Main
 - Sends/receives messages
 - Uses background threads
 
+### **ChatServlet.java**
+- Acts as the Controller.
+- Handles `GET` and `POST` requests.
+- Forwards requests to `ChatService` and renders the response to JSP.
+
 ### **DBManager.java**
 - Manages MySQL connection
 - Saves chat logs using JDBC
 
-### **ChatService.java**
-- Generates AI responses (mock or real API)
+### **ChatServlet.java**
+- Acts as the Controller.
+- Handles `GET` and `POST` requests.
+- Forwards requests to `ChatService` and renders the response to JSP.
 
 ### **Main.java**
 - Entry point launching the application
 
+### **JSP Pages**
+- **index.jsp**: Entry page with chat interface.
+- **chat.jsp**: Displays active chat and AJAX-based message updates.
+
+
+---
+
+## 🧠 How It Works
+
+1. User sends a message through the web form.
+2. `ChatServlet` receives the request and passes the input to `ChatService`.
+3. `ChatService` generates a response (mock or Gemini API).
+4. The message pair (user + AI response) is saved using `DBManager`.
+5. Response is displayed dynamically via JSP or AJAX.
+
 ---
 
 ## 🖼 Future Enhancements
-- Real Gemini API integration
-- Export chat history
-- Better UI with JavaFX
-- User authentication
-- Dark mode support
+
+- Real **Google Gemini AI API** integration
+- **User authentication** and chat history per user
+- Improved **AJAX/Fetch-based UI**
+- **REST API endpoints** for other platforms
+- **Dark mode** and enhanced styling with Bootstrap
+- **WebSocket support** for real-time chat
 
 ---
 
 ## 🎯 Summary
-This project demonstrates key Java concepts required in Review 1:  
-✔ Swing GUI  
-✔ JDBC Database persistence  
-✔ Threads  
-✔ Modular OOP Design  
 
+This version demonstrates key Java web development concepts:
+
+✔ Servlet + JSP-based web architecture  
+✔ MVC design pattern  
+✔ JDBC for database persistence  
+✔ Modular OOP structure  
+✔ Extensible and scalable chatbot system
+
+---
+
+💡 **Old Swing GUI version:** The previous version of this project used a Swing-based desktop interface. This new version modernizes it into a fully web-driven experience using Servlets and JSP.
+
+---
